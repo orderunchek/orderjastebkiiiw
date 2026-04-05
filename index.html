@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasteb KIIIW - Official</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .glass-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            transition: all 0.4s ease-in-out;
+        }
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #0ea5e9; border-radius: 10px; }
+        .package-item { transition: all 0.2s; border: 1px solid #f1f5f9; }
+        .selected-package {
+            background: #0ea5e9 !important;
+            color: white !important;
+            border-color: #0ea5e9 !important;
+        }
+        .selected-package span { color: white !important; }
+        
+        .hidden-section { display: none; opacity: 0; }
+        .fade-in { display: block !important; animation: fadeIn 0.5s forwards; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-confirm-pulse {
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+    </style>
+</head>
+<body class="p-4">
+
+    <!-- FORM UTAMA -->
+    <div id="main-app" class="glass-card rounded-[2.5rem] shadow-2xl w-full max-w-sm overflow-hidden border border-white">
+        
+        <div class="p-8 pb-4 text-center">
+            <div class="inline-block px-3 py-1 bg-sky-50 text-sky-600 rounded-full text-[9px] font-bold uppercase tracking-widest mb-4">
+                💎 Jasteb KIIIW Premium
+            </div>
+            <h1 class="text-xl font-black text-slate-800 uppercase tracking-tight">Isi Dengan Email Kalian</h1>
+            
+            <div class="mt-6">
+                <input type="email" id="userEmail" placeholder="nama@email.com" 
+                    class="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-100 focus:bg-white focus:border-sky-400 focus:ring-4 focus:ring-sky-50 transition-all text-center font-bold text-sm outline-none">
+            </div>
+        </div>
+
+        <!-- LIST PAKET (DIKUNCI SESUAI PERMINTAAN) -->
+        <div class="px-8 py-2">
+            <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-3 ml-1">Pilih 1 Paket:</p>
+            <div id="packageList" class="space-y-2 max-h-[190px] overflow-y-auto pr-1 custom-scroll">
+                <div onclick="selectPkg(this, '5K 50+ JASTEB')" class="package-item flex justify-between items-center bg-white p-4 rounded-2xl cursor-pointer">
+                    <span class="font-extrabold text-sky-500 text-lg">5K</span>
+                    <span class="font-bold text-slate-600 text-[11px] uppercase">50+ JASTEB</span>
+                </div>
+                <div onclick="selectPkg(this, '10K 100+ JASTEB')" class="package-item flex justify-between items-center bg-white p-4 rounded-2xl cursor-pointer">
+                    <span class="font-extrabold text-sky-500 text-lg">10K</span>
+                    <span class="font-bold text-slate-600 text-[11px] uppercase">100+ JASTEB</span>
+                </div>
+                <div onclick="selectPkg(this, '15K 150+ JASTEB')" class="package-item flex justify-between items-center bg-white p-4 rounded-2xl cursor-pointer">
+                    <span class="font-extrabold text-sky-500 text-lg">15K</span>
+                    <span class="font-bold text-slate-600 text-[11px] uppercase">150+ JASTEB</span>
+                </div>
+                <div onclick="selectPkg(this, '20K 200+ JASTEB')" class="package-item flex justify-between items-center bg-white p-4 rounded-2xl cursor-pointer">
+                    <span class="font-extrabold text-sky-500 text-lg">20K</span>
+                    <span class="font-bold text-slate-600 text-[11px] uppercase">200+ JASTEB</span>
+                </div>
+                <div onclick="selectPkg(this, '25K 250+ JASTEB')" class="package-item flex justify-between items-center bg-white p-4 rounded-2xl cursor-pointer">
+                    <span class="font-extrabold text-sky-500 text-lg">25K</span>
+                    <span class="font-bold text-slate-600 text-[11px] uppercase">250+ JASTEB</span>
+                </div>
+                <div onclick="selectPkg(this, '30K 300+ JASTEB')" class="package-item flex justify-between items-center bg-white p-4 rounded-2xl cursor-pointer">
+                    <span class="font-extrabold text-sky-500 text-lg">30K</span>
+                    <span class="font-bold text-slate-600 text-[11px] uppercase">300+ JASTEB</span>
+                </div>
+                <div onclick="selectPkg(this, '35K 350+ JASTEB')" class="package-item flex justify-between items-center bg-white p-4 rounded-2xl cursor-pointer">
+                    <span class="font-extrabold text-sky-500 text-lg">35K</span>
+                    <span class="font-bold text-slate-600 text-[11px] uppercase">350+ JASTEB</span>
+                </div>
+                <div onclick="selectPkg(this, '40K 400+ JASTEB')" class="package-item flex justify-between items-center bg-white p-4 rounded-2xl cursor-pointer">
+                    <span class="font-extrabold text-sky-500 text-lg">40K</span>
+                    <span class="font-bold text-slate-600 text-[11px] uppercase">400+ JASTEB</span>
+                </div>
+                <div onclick="selectPkg(this, '45K 450+ JASTEB')" class="package-item flex justify-between items-center bg-white p-4 rounded-2xl cursor-pointer">
+                    <span class="font-extrabold text-sky-500 text-lg">45K</span>
+                    <span class="font-bold text-slate-600 text-[11px] uppercase">450+ JASTEB</span>
+                </div>
+                <div onclick="selectPkg(this, '50K 500+ JASTEB')" class="package-item flex justify-between items-center bg-white p-4 rounded-2xl cursor-pointer">
+                    <span class="font-extrabold text-sky-500 text-lg">50K</span>
+                    <span class="font-bold text-slate-600 text-[11px] uppercase">500+ JASTEB</span>
+                </div>
+                <div onclick="selectPkg(this, '60K 650+ JASTEB')" class="package-item flex justify-between items-center bg-sky-50 p-4 rounded-2xl cursor-pointer border-2 border-sky-100">
+                    <span class="font-black text-sky-600 text-xl">60K</span>
+                    <div class="text-right">
+                        <span class="block font-black text-slate-700 text-[13px] uppercase">650+ JASTEB</span>
+                        <span class="text-[7px] font-bold text-white bg-sky-500 px-2 py-0.5 rounded uppercase">Hot Promo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8 pt-4 space-y-4">
+            <div class="space-y-2">
+                <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Upload Bukti Transfer:</p>
+                <div class="relative group">
+                    <input type="file" id="proofFile" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20" onchange="updateFileName(this)">
+                    <div id="fileBox" class="bg-slate-50 border-2 border-dashed border-slate-200 p-5 rounded-2xl flex flex-col items-center justify-center gap-2 group-hover:border-sky-400 transition-all">
+                        <span id="fileName" class="text-[10px] font-bold text-slate-400 uppercase">Pilih Foto Bukti</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <a href="https://photos.app.goo.gl/5734iio1hj8xbvdz5" target="_blank" class="bg-white border border-slate-100 py-3 rounded-xl text-center shadow-sm">
+                    <span class="block text-[7px] text-slate-400 uppercase font-bold">Via</span>
+                    <span class="text-[9px] font-black text-green-600 uppercase">QRIS</span>
+                </a>
+                <div onclick="copyNo()" class="bg-white border border-slate-100 py-3 rounded-xl text-center cursor-pointer shadow-sm">
+                    <span class="block text-[7px] text-slate-400 uppercase font-bold">Via</span>
+                    <span class="text-[9px] font-black text-sky-600 tracking-tighter uppercase">DANA ADMIN</span>
+                </div>
+            </div>
+
+            <!-- TOMBOL KONFIRMASI -->
+            <button onclick="processOrder()" class="btn-confirm-pulse w-full bg-green-500 hover:bg-green-600 text-white font-black py-5 rounded-[1.5rem] text-[10px] uppercase tracking-widest shadow-lg shadow-green-100 transition-all">
+                JIKA SUDAH MENTRANSFER LANJUT KESINI
+            </button>
+        </div>
+    </div>
+
+    <!-- HALAMAN PROSES (SESUAI SCREENSHOT - TUJUAN AKHIR) -->
+    <div id="process-page" class="hidden-section glass-card rounded-[3rem] shadow-2xl w-full max-w-sm p-12 text-center border-2 border-white">
+        <div class="w-20 h-20 bg-sky-50 text-sky-500 rounded-full flex items-center justify-center mx-auto mb-8 shadow-inner animate-pulse">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+        </div>
+        <h2 class="text-xl font-black text-slate-800 mb-2 leading-tight uppercase tracking-tight">EMAIL SEDANG DI PROSES</h2>
+        <p class="text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em] mb-10">TUNGGU SEKITAR 2-3 MENIT</p>
+        
+        <div class="p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100">
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <div class="w-1.5 h-1.5 bg-sky-500 rounded-full animate-bounce"></div>
+                <div class="w-1.5 h-1.5 bg-sky-500 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+                <div class="w-1.5 h-1.5 bg-sky-500 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+            </div>
+            <p class="text-[10px] text-slate-500 font-bold uppercase leading-relaxed tracking-wider">
+                SISTEM SEDANG MEMPROSES DATA.<br>LAPORAN AKAN DIKIRIM KE ADMIN.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let selectedPackage = "";
+        let proofUploaded = false;
+
+        function selectPkg(el, info) {
+            document.querySelectorAll('.package-item').forEach(i => i.classList.remove('selected-package'));
+            el.classList.add('selected-package');
+            selectedPackage = info;
+        }
+
+        function updateFileName(input) {
+            if (input.files && input.files[0]) {
+                proofUploaded = true;
+                document.getElementById('fileName').innerText = "BUKTI TERLAMPIR ✓";
+                document.getElementById('fileName').classList.replace('text-slate-400', 'text-green-600');
+                document.getElementById('fileBox').classList.add('bg-green-50', 'border-green-300');
+            }
+        }
+
+        function copyNo() {
+            const el = document.createElement('textarea');
+            el.value = '083827384467';
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            alert("Nomor Dana Berhasil Disalin!");
+        }
+
+        function processOrder() {
+            const email = document.getElementById('userEmail').value.trim();
+            
+            if (!email) { alert("Masukkan email terlebih dahulu!"); return; }
+            if (!selectedPackage) { alert("Pilih paket jasteb dahulu!"); return; }
+            if (!proofUploaded) { alert("Upload foto bukti transfer dahulu!"); return; }
+
+            // Ganti tampilan ke Halaman Proses
+            const mainApp = document.getElementById('main-app');
+            const processPage = document.getElementById('process-page');
+
+            mainApp.style.display = 'none';
+            processPage.classList.add('fade-in');
+
+            // Catatan: Tidak ada window.location.href atau redirect di sini.
+            // Pembeli akan tetap berada di halaman "EMAIL SEDANG DI PROSES".
+            console.log("Order Processed for:", email, selectedPackage);
+        }
+    </script>
+</body>
+</html>
